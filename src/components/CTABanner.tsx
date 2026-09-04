@@ -7,7 +7,7 @@ import { DEMO_LOGIN_URL } from "@/lib/constants";
 export function CTABanner() {
   return (
     <section className="mx-auto max-w-6xl px-5 pb-20">
-      <div className="rounded-2xl bg-brand-dark px-8 py-14 text-center text-brand-dark-foreground">
+      <Reveal className="rounded-2xl bg-brand-dark px-8 py-14 text-center text-brand-dark-foreground">
         <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
           Ready to run your school on autopilot?
         </h2>
@@ -25,7 +25,7 @@ export function CTABanner() {
             <Link to="/contact">Talk to Sales</Link>
           </Button>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
