@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Reveal } from "@/components/Reveal";
 
 export type FaqItem = { q: string; a: string };
 
@@ -35,15 +36,19 @@ export function FAQ({
 }) {
   return (
     <section className="mx-auto max-w-3xl px-5 py-20">
-      <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
-      <Accordion type="single" collapsible className="mt-10">
-        {items.map((f, i) => (
-          <AccordionItem key={f.q} value={`item-${i}`}>
-            <AccordionTrigger className="text-left text-base font-medium">{f.q}</AccordionTrigger>
-            <AccordionContent className="text-sm text-muted-foreground">{f.a}</AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+      <Reveal>
+        <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
+      </Reveal>
+      <Reveal delay={120}>
+        <Accordion type="single" collapsible className="mt-10">
+          {items.map((f, i) => (
+            <AccordionItem key={f.q} value={`item-${i}`}>
+              <AccordionTrigger className="text-left text-base font-medium">{f.q}</AccordionTrigger>
+              <AccordionContent className="text-sm text-muted-foreground">{f.a}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </Reveal>
     </section>
   );
 }
