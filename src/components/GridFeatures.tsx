@@ -6,6 +6,7 @@ import {
   Settings2,
   Wallet,
 } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 
 const features = [
   {
@@ -43,18 +44,19 @@ const features = [
 export function GridFeatures() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-20">
-      <div className="max-w-2xl">
+      <Reveal className="max-w-2xl">
         <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
           Everything your school needs, in one place
         </h2>
         <p className="mt-4 text-muted-foreground">
           A complete operations layer for administrators, teachers and finance teams.
         </p>
-      </div>
+      </Reveal>
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map((f) => (
-          <div
+        {features.map((f, i) => (
+          <Reveal
             key={f.title}
+            delay={i * 100}
             className="rounded-xl border border-border bg-card p-6 transition-shadow hover:shadow-lg hover:shadow-primary/5"
           >
             <div className="flex size-11 items-center justify-center rounded-lg bg-secondary text-primary">
@@ -62,7 +64,7 @@ export function GridFeatures() {
             </div>
             <h3 className="mt-5 font-semibold">{f.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{f.body}</p>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>
