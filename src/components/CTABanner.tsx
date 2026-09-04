@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { Reveal } from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
 import { DEMO_LOGIN_URL } from "@/lib/constants";
 
