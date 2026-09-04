@@ -1,24 +1,47 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CTABanner } from "@/components/CTABanner";
+import { DarkBanner } from "@/components/DarkBanner";
+import { DashboardPreview } from "@/components/DashboardPreview";
+import { FAQ } from "@/components/FAQ";
+import { FeatureSplit } from "@/components/FeatureSplit";
+import { GridFeatures } from "@/components/GridFeatures";
+import { Hero } from "@/components/Hero";
+import { Layout } from "@/components/Layout";
+import { Reviews } from "@/components/Reviews";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Schoolix — AI-Powered School Management System" },
+      {
+        name: "description",
+        content:
+          "Schoolix unifies attendance, fees, exams, teacher portals and automations in one modern school management platform. Start free today.",
+      },
+      { property: "og:title", content: "Schoolix — AI-Powered School Management System" },
+      {
+        property: "og:description",
+        content:
+          "Attendance, fee automation, exams and role-based portals for modern schools. Trusted by 50+ schools.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <Layout>
+      <Hero />
+      <DashboardPreview />
+      <FeatureSplit />
+      <DarkBanner />
+      <GridFeatures />
+      <Reviews />
+      <FAQ />
+      <CTABanner />
+    </Layout>
   );
 }
